@@ -1,0 +1,238 @@
+/* =========================================================
+   BRX OP2 롤링페이퍼 - 스타일
+   (수정은 template/ 폴더에서만! dist/ 는 build.py 가 매번 새로 만듭니다)
+   목차: 1 글꼴 / 2 기본 / 3 상단 / 4 선물 보기 / 5 선물 상자 / 6 말풍선 / 7 목록 / 8 눈·모션
+   ========================================================= */
+
+/* ---------- 1. 글꼴 (사이트 안에 직접 포함 → 카카오톡에서도 안 깨짐) ---------- */
+@font-face{font-family:'Paperlogy';font-weight:500;src:url(fonts/Paperlogy-500.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Paperlogy';font-weight:800;src:url(fonts/Paperlogy-800.woff2) format('woff2');font-display:swap}
+
+/* ---------- 2. 기본 ---------- */
+:root{
+  --line:#2a1a10; --red:#e0584a; --gold:#f6c04a; --ink:#4a3526; --cream:#fff1cf;
+  --f-title:'Paperlogy','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --f-point:'Paperlogy','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --f-body:'Paperlogy',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic','Noto Sans CJK KR',sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;color:#f1e8d4;font-family:var(--f-body);
+  background:linear-gradient(#05060f 0,#0a0f24 55%,#10163a 100%) fixed;overflow-x:clip}
+button{font-family:inherit;color:inherit}
+[hidden]{display:none !important}
+
+.app{pointer-events:none;position:relative;z-index:2;max-width:480px;margin:0 auto;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+
+/* ---------- 3. 상단 ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:max(18px,env(safe-area-inset-top)) 12px 0}
+.ico-row{display:flex;gap:6px}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1.5px solid #4a4a58;background:rgba(255,255,255,.08);font-size:17px;cursor:pointer}
+.icon-btn[aria-pressed="false"]{opacity:.55}
+.icon-btn:focus-visible,.toggle button:focus-visible,.hit:focus-visible,.bub:focus-visible,.bub .x:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.head{text-align:center;padding:16px 16px 0}
+.title{margin:0;font-family:var(--f-title);font-weight:800;font-size:clamp(20px,5.8vw,26px);letter-spacing:0;white-space:nowrap;color:#ffe8b0;text-shadow:0 0 12px rgba(255,214,120,.35)}
+.greet{margin:2px 0 0;font-family:var(--f-point);font-size:15px;color:#fff;line-height:1.4;word-break:keep-all}
+.toggle{display:flex;gap:6px;margin:0}
+.toggle button{font-weight:800;border:1.5px solid #4a4a58;border-radius:20px;padding:6px 12px;min-height:38px;font-family:var(--f-point);font-size:14px;background:rgba(255,255,255,.07);color:#ddd;cursor:pointer}
+.toggle button.on{background:var(--red);border-color:var(--red);color:#fff}
+.notice{margin:14px 16px;padding:12px 14px;border:1.5px dashed var(--gold);border-radius:12px;background:rgba(246,192,74,.1);color:#ffe9a8;font-size:14px;line-height:1.6;text-align:center;white-space:pre-line}
+
+/* ---------- 4. 선물 보기: 개수 / 트리 / 러그 ---------- */
+.count{text-align:center;font-family:var(--f-title);font-size:20px;position:relative}
+.count{margin-top:10px}
+.count small{display:block;font-family:var(--f-body);font-size:12px;color:#ffd9a0}
+.progress{height:6px;width:120px;border-radius:4px;background:rgba(255,255,255,.15);margin:4px auto 0;overflow:hidden}
+.progress b{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.tree{position:relative;width:74%;max-width:330px;margin:0 auto;z-index:2;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 96%;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
+.tree img{display:block;width:100%;height:auto}
+.twk{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
+/* 선물 더미를 트리 밑동에 바짝 붙임 */
+.floor{position:relative;margin-top:-72px;padding:0 0 4px}
+.pile{position:relative;z-index:5;margin:0 auto;height:262px}
+
+/* ---------- 5. 선물 상자 (그림 두 장: 몸통 .gb + 뚜껑 .gl) ---------- */
+.gwrap{position:absolute;pointer-events:none;will-change:transform}
+.gimg{position:relative;width:100%;height:100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+.gwrap.open .gimg{filter:drop-shadow(0 0 8px var(--acc,#ffd65a)) drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+.gimg img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.gimg .gl{transform-origin:30% var(--cut,40%);transition:none}
+.gimg.is-open .gl{transform:translate(-16%,-30%) rotate(-24deg)}
+.gimg .rays{position:absolute;left:-10%;right:-10%;bottom:calc(100% - var(--cut,40%) - 4%);height:90%;opacity:0;pointer-events:none;background:radial-gradient(ellipse 50% 70% at 50% 100%,rgba(255,236,150,.9),rgba(255,236,150,0))}
+.gimg.is-open .rays{opacity:.75}
+.hit{position:absolute;left:50%;top:62%;width:48px;height:48px;transform:translate(-50%,-50%);border:0;background:transparent;padding:0;border-radius:50%;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gwrap.wiggle{animation:wig 4.5s ease-in-out infinite}
+@keyframes wig{0%,86%,100%{transform:rotate(var(--r))}90%{transform:rotate(calc(var(--r) - 4deg)) scale(1.03)}94%{transform:rotate(calc(var(--r) + 4deg))}}
+.spark{position:absolute;right:2%;top:2%;font-size:14px;color:#ffe08a;animation:tw 2.4s infinite;pointer-events:none}
+/* 열기 애니메이션: 눌림 → 뚜껑 튀어오름 → 빛 */
+.gwrap.squash{animation:squash .09s ease-out both}
+@keyframes squash{0%{transform:rotate(var(--r)) scale(1,1)}60%{transform:rotate(var(--r)) scale(1.1,.86)}100%{transform:rotate(var(--r)) scale(.97,1.08)}}
+.gimg.opening .gl{animation:lid .2s cubic-bezier(.3,1.4,.5,1) .03s both}
+@keyframes lid{0%{transform:translate(0,0) rotate(0)}45%{transform:translate(-8%,-52%) rotate(-12deg)}100%{transform:translate(-16%,-30%) rotate(-24deg)}}
+.gimg.opening .rays{animation:rayin .2s ease-out .1s both}
+@keyframes rayin{from{opacity:0}to{opacity:.75}}
+.pt{position:absolute;left:50%;top:40%;font-size:13px;color:#ffe27a;pointer-events:none;animation:pt .5s ease-out forwards;z-index:3}
+@keyframes pt{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}25%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1);opacity:0}}
+
+/* ---------- 6. 말풍선 (종이 느낌 그림 + 단색) ----------
+   data-c 가 말풍선 색: red/green/pink 는 img/bub-*.webp 를 늘려 쓰고, cream/yellow/tan 은 단색 */
+.bublayer{position:absolute;left:0;top:0;width:100%;height:0;z-index:5000;pointer-events:none}
+.bub{--bc:#f7ecd0;--tc:#4a3526;--nc:#b5412f;position:absolute;pointer-events:auto;color:var(--tc);
+  background:var(--bc);border-radius:22px 26px 20px 24px/24px 20px 26px 22px;padding:8px 12px 12px;
+  box-shadow:0 6px 12px rgba(0,0,0,.45);
+  transform:rotate(var(--tilt,0deg));transform-origin:var(--ox,0%) 50%}
+.bub[data-c=yellow]{--bc:#f7d684}
+.bub[data-c=tan]{--bc:#d9b48a}
+.bub[data-c=red],.bub[data-c=green],.bub[data-c=pink]{background:none;border:solid transparent;border-width:14px 16px;padding:0 0 4px;box-shadow:none;border-radius:0;filter:drop-shadow(0 5px 6px rgba(0,0,0,.45))}
+.bub[data-c=red]{--bc:#e26250;--tc:#fff6e6;--nc:#ffe3a3;border-image:url(img/bub-red.webp) 34 fill/14px 16px stretch}
+.bub[data-c=green]{--bc:#8fbb94;--tc:#1f3a28;--nc:#27573a;border-image:url(img/bub-green.webp) 34 fill/14px 16px stretch}
+.bub[data-c=pink]{--bc:#e8a3ad;--tc:#4d2630;--nc:#a3394f;border-image:url(img/bub-pink.webp) 34 fill/14px 16px stretch}
+.bub .nm{margin:0;font-family:var(--f-title);font-weight:800;font-size:16px;color:var(--nc);line-height:1.2;padding-right:22px;text-align:left;word-break:break-all}
+.bub .tx{font-size:13.5px;line-height:1.5;text-align:center;margin:4px 0 0;padding:2px 0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;max-height:min(190px,38vh);overflow:auto;-webkit-overflow-scrolling:touch}
+.bub .x{position:absolute;right:0;top:0;width:36px;height:36px;border:0;background:none;font-size:15px;color:var(--tc);opacity:.6;border-radius:50%;cursor:pointer}
+.bub[data-c=red] .x,.bub[data-c=green] .x,.bub[data-c=pink] .x{right:-10px;top:-12px}
+.bub:after{content:"";position:absolute;top:var(--ty,40px);width:18px;height:18px;background:var(--bc);transform:rotate(45deg);border-radius:4px;z-index:-1}
+.bub.tl:after{left:-7px}
+.bub.tr:after{right:-7px}
+.bub[data-c=red]:after,.bub[data-c=green]:after,.bub[data-c=pink]:after{margin-top:12px}
+.bub[data-c=red].tl:after,.bub[data-c=green].tl:after,.bub[data-c=pink].tl:after{left:-21px}
+.bub[data-c=red].tr:after,.bub[data-c=green].tr:after,.bub[data-c=pink].tr:after{right:-21px}
+.bub .tbar{position:absolute;left:16px;right:16px;bottom:3px;height:3px;border-radius:2px;background:currentColor;opacity:.35;transform-origin:left;animation:shrink var(--auto,12s) linear forwards}
+@keyframes shrink{to{transform:scaleX(0)}}
+.bub.pop{animation:bpop .26s cubic-bezier(.3,1.5,.5,1) both}
+.bub.out{animation:bout .16s ease-in both}
+@keyframes bpop{0%{transform:rotate(var(--tilt)) scale(.15);opacity:0}70%{transform:rotate(var(--tilt)) scale(1.1);opacity:1}100%{transform:rotate(var(--tilt)) scale(1)}}
+@keyframes bout{to{transform:rotate(var(--tilt)) scale(.2);opacity:0}}
+
+/* ---------- 7. 목록 보기 ---------- */
+.cards{list-style:none;margin:8px 0 0;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.card{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:22px 26px 20px 24px/24px 20px 26px 22px;
+  background:radial-gradient(120% 90% at 20% 10%,#fffaf0 0,#fff1cf 60%,#fbe6b8 100%);color:var(--ink);box-shadow:0 5px 12px rgba(0,0,0,.4)}
+.card .ico{flex:none;width:40px;height:46px}
+.card .ico .gimg{filter:none}
+.card .bd{min-width:0;flex:1}
+.card .tx{margin:0;font-size:16px;line-height:1.6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.card .by{margin:8px 0 0;text-align:right;font-family:var(--f-title);font-size:15px;color:#b5412f;word-break:break-all}
+.empty{text-align:center;color:#d9cfb8;font-family:var(--f-point);margin:30px 16px;line-height:1.6}
+.footer{text-align:center;font-family:var(--f-title);color:#fff;padding:6px 12px 14px;font-size:17px;position:relative}
+
+/* ---------- 8. 눈 / 모션 줄이기 ---------- */
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite;will-change:transform}
+.snow.off{display:none}
+@keyframes fall{to{transform:translate3d(30px,110vh,0)}}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none !important;transition:none !important}
+  .bub .tbar{display:none}
+}
+
+/* ---------- 9. 밤하늘 · 마을 · 산타 ---------- */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(1.4px 1.4px at 12% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 8%,#cfe0ff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 44% 20%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 63% 11%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 78% 22%,#ffe9b0 50%,transparent 51%),radial-gradient(1px 1px at 90% 9%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 8% 36%,#cfe0ff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 36% 42%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 70% 38%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 93% 44%,#cfe0ff 50%,transparent 51%),radial-gradient(1px 1px at 20% 58%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 84% 62%,#fff 50%,transparent 51%);
+  animation:tw 5s ease-in-out infinite}
+.moon{position:fixed;z-index:3;pointer-events:none;left:8%;top:21%;width:38px;height:38px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,#fff4c4,#f7dc86 75%);box-shadow:0 0 26px 9px rgba(255,226,130,.4)}
+.treewrap{position:relative}
+.town{position:absolute;z-index:0;left:50%;bottom:34px;transform:translateX(-50%);width:min(100vw,900px);height:170px;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.wn{animation:tw 3.6s ease-in-out infinite}.wn.w2{animation-duration:5.1s;animation-delay:-1.2s}.wn.w3{animation-duration:4.3s;animation-delay:-2.4s}
+.sm{animation:smoke 4s ease-out infinite}.sm.s2{animation-delay:-2s}
+@keyframes smoke{0%{transform:translate(0,0);opacity:.5}100%{transform:translate(10px,-22px);opacity:0}}
+.santa-layer{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.santa{position:absolute;left:0;top:70px;width:72px;height:34px;padding:0;border:0;background:transparent;pointer-events:auto;cursor:pointer;animation:fly var(--fly,12s) linear forwards;-webkit-tap-highlight-color:transparent}
+.santa img{width:100%;height:100%;display:block;filter:brightness(.6) saturate(.85) contrast(1.05);animation:bob 2.2s ease-in-out infinite;user-select:none;-webkit-user-drag:none}
+@keyframes fly{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 30px))}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+@keyframes gallop{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+
+/* ---------- 10. 눈 덮인 땅 (시안 스타일) ---------- */
+.scene{position:relative}
+.ground{position:absolute;z-index:0;left:-35%;width:170%;top:30px;bottom:-160px;pointer-events:none}
+.ground{background:#e9edf6;border-radius:50% 50% 0 0/26px 26px 0 0}
+.footer{color:#4a4f66}
+.list-mode .footer{color:#fff}
+
+/* ---------- 11. 트리 눈알 (요리조리 움직임) ---------- */
+.eye{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:#fff;overflow:hidden;transition:transform .12s ease-in}
+.eye.blink{transform:translate(-50%,-50%) scaleY(.08)}
+.eye i{position:absolute;left:26%;top:25%;width:47%;height:50%;border-radius:50%;background:#1c1c1c;transform:translate(var(--px,0%),var(--py,0%));transition:transform .35s cubic-bezier(.4,1.6,.6,1)}
+
+.app button,.app a,.app .bub,.app .card,.app .notice{pointer-events:auto}
+
+/* 트리 흔들기: 누른 쪽으로 먼저 살짝 기울었다가 좌우로 잦아듦 */
+.tree.shake{animation:tshake .7s ease-out}
+@keyframes tshake{0%{transform:rotate(0)}18%{transform:rotate(calc(var(--d,1)*-2.6deg))}40%{transform:rotate(calc(var(--d,1)*2.2deg))}60%{transform:rotate(calc(var(--d,1)*-1.4deg))}80%{transform:rotate(calc(var(--d,1)*.7deg))}100%{transform:rotate(0)}}
+
+/* 산타 말풍선: 선물 말풍선(.bub)과 같은 양식 (색만 랜덤 cream/yellow/tan) */
+
+/* 글자 그림(아스키 아트): 줄 맞춤을 위해 고정폭 글꼴, 왼쪽 정렬, 줄바꿈 안 함 */
+.tx.art,.bub .tx.art,.card .tx.art{font-family:"MS Gothic","Noto Sans Mono CJK JP","Noto Sans CJK JP","Osaka-Mono","NSimSun",monospace;font-weight:800;font-size:13px;line-height:1.15;text-align:left;white-space:pre;word-break:normal;overflow-wrap:normal;overflow:auto;max-height:none}
+.tx.art .c{display:inline-block;text-align:center;white-space:pre;overflow:visible}
+.tx.art{line-height:1.2}
+
+/* 스크롤바는 보이지 않게 (스크롤은 가능) */
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* 화면 끝에서 언덕이 잘려 보이지 않도록: 언덕은 화면보다 넓게 그리고, 가로로 삐져나온 부분은 숨김. 앱은 화면 높이만큼 채움 */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+.app{min-height:100vh;min-height:100dvh;overflow-y:clip;overflow-x:visible}
+
+/* 불러오는 중 안내 (선물이 나타나면 사라짐) */
+.loading{margin:30vh 16px 0;text-align:center;font-size:17px;color:#ffe9a8;animation:ldpulse 1.2s ease-in-out infinite}
+.loading[hidden]{display:none}
+@keyframes ldpulse{50%{opacity:.45}}
+
+/* 말풍선이 화면 가운데에 뜰 때의 꼬리: 선물이 아래면 아래쪽(tb), 위면 위쪽(tt), 겹치면 없음(tn) */
+.bub.tb:after,.bub.tt:after{left:var(--tx,50%);right:auto;margin:0 0 0 -9px}
+.bub.tb:after{top:auto;bottom:-7px}
+.bub.tt:after{top:-7px;bottom:auto}
+.bub.tn:after{display:none}
+.bub[data-c=red].tb:after,.bub[data-c=green].tb:after,.bub[data-c=pink].tb:after{top:auto;bottom:-21px;left:var(--tx,50%);right:auto;margin:0 0 0 -9px}
+.bub[data-c=red].tt:after,.bub[data-c=green].tt:after,.bub[data-c=pink].tt:after{bottom:auto;top:-21px;left:var(--tx,50%);right:auto;margin:0 0 0 -9px}
+
+/* ===== 입장 인트로: 선물이 놓일 자리에 트리의 인사 말풍선 → 그동안 메시지를 받아 오고, 끝나면 선물이 나타남 ===== */
+.pile{transition:opacity .8s ease}
+body.intro .pile{opacity:0;pointer-events:none;transition:none}
+body.intro .count{visibility:hidden}
+body.intro .loading{display:none}
+.intro-say{display:none;left:50%;top:50%;width:min(236px,78%);margin-left:calc(min(236px,78%) / -2);transform:translateY(-50%);text-align:center;--tx:50%;--tilt:0deg;pointer-events:none;z-index:7}
+body.intro .intro-say{display:block;animation:ipop .5s cubic-bezier(.3,1.5,.5,1) .4s both}
+.intro-say .nm{display:block;text-align:center;padding-right:0}
+.intro-say .tx{display:block;margin:2px 0 0;padding:2px 0;max-height:none;overflow:visible;font-size:16px;line-height:1.5}
+@keyframes ipop{from{opacity:0;transform:translateY(calc(-50% + 10px)) scale(.85)}to{opacity:1;transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){body.intro .intro-say{animation:none}.pile{transition:none}}
+
+/* 산타를 누르면 하늘에 뜨는 글씨: 말풍선 없이 흰 글씨 + 은은한 빛/그림자 */
+.santa-say{position:fixed;z-index:6;left:50%;top:100px;transform:translateX(-50%);width:max-content;max-width:90vw;white-space:nowrap;text-align:center;pointer-events:none;
+  font-family:var(--f-title);font-weight:800;font-size:15px;letter-spacing:.02em;color:#fff;
+  text-shadow:0 1px 0 rgba(150,170,220,.55),0 2px 3px rgba(0,0,0,.55),0 0 8px rgba(255,255,255,.75),0 0 18px rgba(170,200,255,.65),0 0 32px rgba(120,160,255,.45);
+  animation:skysay 2.6s ease-out both}
+.santa-say[hidden]{display:none}
+@keyframes skysay{0%{opacity:0;transform:translateX(-50%) translateY(6px) scale(.9);filter:blur(3px)}14%{opacity:1;transform:translateX(-50%) translateY(0) scale(1);filter:blur(0)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-8px) scale(1.02)}}
+@media (prefers-reduced-motion:reduce){.santa-say{animation:none}}
+
+/* 트리 모양이 바뀔 때 살짝 통통 */
+.tree.swap img{animation:tswap .35s ease-out}
+@keyframes tswap{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+
+.intro-say .hint{display:inline-block;margin-top:4px;font-size:14px;opacity:.85}
+
+/* 목록 보기 카드: 선물 말풍선과 같은 색·모양 (그라데이션 네모 대신) */
+.card{--bc:#f7ecd0;--tc:#4a3526;--nc:#b5412f;background:var(--bc);color:var(--tc);border-radius:22px 26px 20px 24px/24px 20px 26px 22px;padding:12px 14px 12px;box-shadow:0 6px 12px rgba(0,0,0,.45)}
+.card[data-c=yellow]{--bc:#f7d684}
+.card[data-c=tan]{--bc:#d9b48a}
+.card[data-c=red],.card[data-c=green],.card[data-c=pink]{background:none;border:solid transparent;border-width:14px 16px;padding:0 0 4px;box-shadow:none;border-radius:0;filter:drop-shadow(0 5px 6px rgba(0,0,0,.45))}
+.card[data-c=red]{--tc:#fff6e6;--nc:#ffe3a3;border-image:url(img/bub-red.webp) 34 fill/14px 16px stretch}
+.card[data-c=green]{--tc:#1f3a28;--nc:#27573a;border-image:url(img/bub-green.webp) 34 fill/14px 16px stretch}
+.card[data-c=pink]{--tc:#4d2630;--nc:#a3394f;border-image:url(img/bub-pink.webp) 34 fill/14px 16px stretch}
+.card .by{color:var(--nc)}
+
+/* 달: 글씨를 가리지 않게 아래로 내리고, 잡아서 끌고 다닐 수 있음(이스터에그) */
+.moon{transition:transform .2s ease,box-shadow .2s ease}
+.moon.grab{transform:scale(1.18);box-shadow:0 0 34px 14px rgba(255,230,140,.6)}
+.moon-hit{position:fixed;z-index:3;width:64px;height:64px;margin:-13px 0 0 -13px;border-radius:50%;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.moon-hit:active{cursor:grabbing}
+.sparkle{position:fixed;z-index:3;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#fff6c8;box-shadow:0 0 6px 2px rgba(255,236,150,.8);pointer-events:none;animation:sparkle .75s ease-out forwards}
+@keyframes sparkle{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--sx,0),var(--sy,10px)) scale(.2)}}

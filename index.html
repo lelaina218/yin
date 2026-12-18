@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0f">
+<title>BRX OP2 롤링페이퍼</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<script>try{window.__LIVE0={url:"https://script.google.com/macros/s/AKfycbyijT_x_qTbL2Ml5WicmO6TZoZn1YZEYtdbEs4O-GUDCcsV_6fHSSaUizNBCcR4y7gS/exec",p:fetch("https://script.google.com/macros/s/AKfycbyijT_x_qTbL2Ml5WicmO6TZoZn1YZEYtdbEs4O-GUDCcsV_6fHSSaUizNBCcR4y7gS/exec?name=%EC%9C%A4%EC%9D%B4%EB%82%98%20%ED%94%84%EB%A1%9C&k=96f0a31ba2b20a02",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}}catch(e){}</script>
+</head>
+<body class="intro">
+<!-- 밤하늘: 달과 별 (화면에 고정) -->
+<div class="sky" id="sky" aria-hidden="true"></div>
+<div class="moon" aria-hidden="true"></div>
+<div class="moon-hit" id="moonHit" aria-hidden="true"></div>
+<!-- 하늘을 지나가는 산타 썰매 (가끔 나타남, 누르면 이스터에그) -->
+<div class="santa-layer" id="santaLayer">
+  <button class="santa" id="santa" type="button" aria-label="하늘을 지나가는 산타 썰매" hidden>
+    <img src="img/santa.webp" alt="" width="520" height="246" draggable="false">
+  </button>
+</div>
+<!-- 눈 내리는 배경 (자바스크립트가 눈송이를 채워 넣음) -->
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<main class="app" id="app">
+  <!-- ===== 상단: 버튼 / 제목 / 인사 / 보기 전환 ===== -->
+  <div class="top">
+    <nav class="toggle" aria-label="보기 전환">
+      <button type="button" id="tabGift" class="on" aria-pressed="true">🎁 선물 보기</button>
+      <button type="button" id="tabList" aria-pressed="false">📜 목록 보기</button>
+  </nav>
+    <div class="ico-row">
+      <button class="icon-btn" id="snowBtn" type="button" aria-pressed="true" aria-label="눈 내리기 켜기/끄기">❄️</button>
+      <button class="icon-btn" id="bgmBtn" type="button" aria-pressed="false" aria-label="배경음악 켜기/끄기">🔔</button>
+    </div>
+  </div>
+  <header class="head">
+    <h1 class="title" id="title">BRX OP2에서 함께 하는 동안,</h1>
+    <p class="greet" id="greet"></p>
+  </header>
+
+  <!-- 불러오기 실패 / 안내 문구 -->
+  <p class="notice" id="notice" hidden></p>
+  <p class="loading" id="loading">🎁 선물을 불러오는 중이에요…</p>
+
+  <!-- ===== 선물 보기 ===== -->
+  <section id="giftView" aria-label="선물 보기">
+    <div class="count" aria-live="polite">
+      <span id="countText"></span>
+      <small id="openedText"></small>
+      <div class="progress" id="progress" aria-hidden="true"><b id="pbar"></b></div>
+    </div>
+    <div class="scene">
+    <div class="treewrap">
+    <svg class="town" viewBox="0 0 800 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<path d="M0 200 L0 150 Q90 118 190 140 T400 136 T620 138 T800 146 L800 200Z" fill="#262e58"/>
+<path d="M0 200 L0 168 Q120 146 260 164 T540 160 T800 168 L800 200Z" fill="#1d2450"/>
+<!-- 집들 -->
+<g class="hs" fill="#161c3f">
+  <!-- 왼쪽 집 -->
+  <rect x="66" y="132" width="46" height="38"/><path d="M60 134 L89 108 L118 134Z"/><rect x="98" y="112" width="7" height="14"/>
+  <rect x="136" y="142" width="38" height="30"/><path d="M130 144 L155 124 L180 144Z"/>
+  <rect x="196" y="150" width="30" height="26"/><path d="M191 152 L211 136 L231 152Z"/>
+  <!-- 오른쪽: 교회 -->
+  <rect x="566" y="128" width="44" height="46"/><path d="M560 130 L588 108 L616 130Z"/>
+  <rect x="610" y="104" width="20" height="70"/><path d="M606 106 L620 78 L634 106Z"/><rect x="619" y="62" width="2.4" height="18"/><rect x="613" y="67" width="14" height="2.4"/>
+  <rect x="640" y="144" width="40" height="30"/><path d="M634 146 L660 124 L686 146Z"/><rect x="668" y="126" width="7" height="14"/>
+  <rect x="700" y="148" width="34" height="26"/><path d="M695 150 L717 132 L739 150Z"/>
+  <rect x="20" y="152" width="34" height="24"/><path d="M15 154 L37 138 L59 154Z"/>
+  <rect x="748" y="152" width="36" height="24"/><path d="M743 154 L766 138 L789 154Z"/>
+</g>
+<!-- 지붕 위 눈 -->
+<g fill="#f4f7ff" opacity=".85">
+  <path d="M65 134 L89 112 L113 134 L108 134 L89 118 L70 134Z"/><path d="M135 144 L155 128 L175 144 L170 144 L155 133 L140 144Z"/><path d="M195 152 L211 140 L227 152 L222 152 L211 144 L200 152Z"/>
+  <path d="M565 130 L588 112 L611 130 L606 130 L588 117 L570 130Z"/><path d="M606 106 L620 82 L634 106 L629 106 L620 88 L611 106Z"/><path d="M639 146 L660 128 L681 146 L676 146 L660 133 L644 146Z"/><path d="M699 150 L717 136 L735 150 L730 150 L717 141 L704 150Z"/>
+  <path d="M19 154 L37 142 L55 154 L50 154 L37 146 L24 154Z"/><path d="M747 154 L766 142 L785 154 L780 154 L766 146 L752 154Z"/>
+</g>
+<!-- 불 켜진 창문 -->
+<g fill="#ffd27a">
+  <rect class="wn" x="78" y="142" width="9" height="11" rx="1"/><rect class="wn w2" x="93" y="142" width="9" height="11" rx="1"/>
+  <rect class="wn w3" x="146" y="152" width="8" height="10" rx="1"/><rect class="wn" x="160" y="152" width="8" height="10" rx="1"/>
+  <rect class="wn w2" x="205" y="160" width="8" height="9" rx="1"/>
+  <rect class="wn w3" x="574" y="140" width="9" height="12" rx="1"/><rect class="wn" x="592" y="140" width="9" height="12" rx="1"/>
+  <rect class="wn w2" x="616" y="118" width="8" height="14" rx="4"/>
+  <rect class="wn" x="650" y="154" width="9" height="11" rx="1"/><rect class="wn w3" x="665" y="154" width="9" height="11" rx="1"/>
+  <rect class="wn w2" x="710" y="158" width="8" height="10" rx="1"/>
+  <rect class="wn" x="28" y="160" width="8" height="10" rx="1"/><rect class="wn w3" x="758" y="160" width="9" height="10" rx="1"/>
+</g>
+<!-- 굴뚝 연기 -->
+<g fill="#aab4cc" opacity=".35"><circle class="sm" cx="101" cy="104" r="4"/><circle class="sm s2" cx="103" cy="97" r="5"/><circle class="sm" cx="671" cy="120" r="4"/><circle class="sm s2" cx="673" cy="113" r="5"/></g>
+<!-- 전나무 -->
+<g fill="#16342b">
+  <path d="M236 172 L250 132 L264 172Z"/><path d="M240 150 L250 118 L260 150Z"/>
+  <path d="M522 174 L538 128 L554 174Z"/><path d="M526 148 L538 112 L550 148Z"/>
+  <path d="M690 176 L698 150 L706 176Z"/><path d="M6 178 L18 142 L30 178Z"/><path d="M180 176 L188 154 L196 176Z"/>
+</g>
+<g fill="#f4f7ff" opacity=".8"><path d="M244 134 L250 122 L256 134Z"/><path d="M530 130 L538 116 L546 130Z"/><path d="M10 150 L18 146 L26 150Z"/></g>
+
+</svg>
+    <div class="tree" id="tree" aria-hidden="true">
+      <img id="treeImg" src="img/tree.webp" alt="" width="420" height="625" draggable="false">
+      <span class="eye" style="left:27.5%;top:43.9%;width:14.9%;height:13.1%"><i></i></span>
+      <span class="eye" style="left:43.3%;top:44.6%;width:16%;height:13.1%"><i></i></span>
+    </div>
+    </div>
+    <div class="floor" id="floor">
+      <div class="ground" aria-hidden="true"></div>
+      <div class="pile" id="pile">
+        <div class="bublayer" id="bublayer"></div>
+      </div>
+    <!-- 입장 인트로: 선물이 놓일 자리에 뜨는 트리의 인사 말풍선 (이 사이에 최신 메시지를 받아 옴) -->
+    <div class="bub intro-say tt" id="introSay" data-c="cream" role="status"><b class="nm">트리</b><p class="tx">안녕하세요! 🎄<br>선물을 눌러 메세지를<br>개봉해보세요.<br><span class="hint">그리고, 저를 두 번 탭해보세요!</span></p></div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ===== 목록 보기 ===== -->
+  <section id="listView" aria-label="목록 보기" hidden>
+    <ul class="cards" id="cards"></ul>
+    <p class="empty" id="listEmpty" hidden>아직 도착한 메시지가 없어요</p>
+  </section>
+
+  <footer class="footer">BRX OP2 · Merry Christmas 🎄</footer>
+</main>
+
+<!-- 산타를 누르면 하늘에 뜨는 글씨 (나무보다 위 겹침) -->
+<div class="santa-say" id="santaSay" hidden aria-live="polite"><span id="santaText"></span></div>
+
+<noscript><p class="notice">이 페이지는 자바스크립트가 켜져 있어야 볼 수 있어요.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
